@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Biz Tabiatni Asraymiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00c851;
+  --green2: #00e676;
+  --green3: #69f0ae;
+  --green-dark: #007e33;
+  --blue: #2979ff;
+  --blue2: #82b1ff;
+  --sky: #40c4ff;
+  --yellow: #ffea00;
+  --orange: #ff6d00;
+  --pink: #ff4081;
+  --purple: #d500f9;
+  --red: #ff1744;
+  --gold: #ffd600;
+  --white: #f0fff4;
+  --dark: #0a1628;
+  --dark2: #0d2137;
+  --card-bg: rgba(255,255,255,0.05);
+  --border: rgba(0,200,81,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  background: var(--dark);
+  min-height: 100vh;
+  color: var(--white);
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: bgFloat linear infinite;
+}
+.bg-circle:nth-child(1) { width:600px;height:600px;background:#00c851;top:-200px;left:-100px;animation-duration:20s; }
+.bg-circle:nth-child(2) { width:400px;height:400px;background:#2979ff;top:30%;right:-100px;animation-duration:15s;animation-delay:-5s; }
+.bg-circle:nth-child(3) { width:500px;height:500px;background:#ff6d00;bottom:-100px;left:30%;animation-duration:25s;animation-delay:-10s; }
+.bg-circle:nth-child(4) { width:300px;height:300px;background:#d500f9;top:60%;left:10%;animation-duration:18s;animation-delay:-8s; }
+@keyframes bgFloat {
+  0%,100% { transform: translate(0,0) rotate(0deg); }
+  33% { transform: translate(30px,-30px) rotate(5deg); }
+  66% { transform: translate(-20px,20px) rotate(-3deg); }
+}
+
+.particles { position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden; }
+.leaf {
+  position:absolute;
+  animation: fall linear infinite;
+  opacity:0.5;
+  filter: drop-shadow(0 0 8px rgba(0,200,81,0.6));
+}
+@keyframes fall {
+  0% { transform:translateY(-80px) rotate(0deg) scale(0.8); opacity:0; }
+  10% { opacity:0.6; }
+  90% { opacity:0.4; }
+  100% { transform:translateY(105vh) rotate(720deg) scale(1.2); opacity:0; }
+}
+
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid rgba(0,200,81,0.4);
+  box-shadow: 0 4px 30px rgba(0,200,81,0.15);
+  padding: 0;
+}
+.nav-inner {
+  display: flex; align-items: center; gap: 0;
+  max-width: 1300px; width:100%; margin:0 auto;
+  padding: 0 10px;
+  flex-wrap: wrap;
+}
+.logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  padding: 10px 15px;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #00c851, #00e676, #ffea00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(0,200,81,0.5));
+}
+.nav-btns {
+  display: flex; flex-wrap: wrap; gap: 0;
+}
+.nav-btn {
+  background: none; border: none;
+  color: rgba(255,255,255,0.6);
+  padding: 12px 14px;
+  cursor: pointer;
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.3s;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  position: relative;
+}
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 50%; right: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--yellow));
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+.nav-btn:hover::after, .nav-btn.active::after { left: 0; right: 0; }
+.nav-btn:hover, .nav-btn.active { color: #fff; }
+
+.screen { display:none; padding: 90px 20px 60px; min-height:100vh; position:relative; z-index:2; }
+.screen.active { display:block; }
+#home-screen { display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+#home-screen.active { display:flex; }
+
+.creator-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+.creator-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(0,200,81,0.12), rgba(41,121,255,0.12));
+  border: 2px solid rgba(0,200,81,0.4);
+  border-radius: 50px;
+  padding: 10px 20px;
+  backdrop-filter: blur(10px);
+  animation: creatorPop 3s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(0,200,81,0.2), inset 0 0 20px rgba(0,200,81,0.05);
+}
+.creator-card:nth-child(2) { animation-delay: -1.5s; border-color: rgba(41,121,255,0.4); box-shadow: 0 0 20px rgba(41,121,255,0.2); }
+@keyframes creatorPop {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.02); }
+}
+.creator-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, #00c851, #00e676);
+  box-shadow: 0 0 15px rgba(0,200,81,0.5);
+}
+.creator-card:nth-child(2) .creator-avatar { background: linear-gradient(135deg, #2979ff, #82b1ff); box-shadow: 0 0 15px rgba(41,121,255,0.5); }
+.creator-name { font-family: 'Fredoka One', cursive; font-size: 1rem; color: #fff; }
+.creator-label { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+.hero-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.5rem, 9vw, 6rem);
+  line-height: 1.05;
+  background: linear-gradient(135deg, #00e676, #ffea00, #40c4ff, #00e676);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: heroShimmer 4s linear infinite, heroFloat 5s ease-in-out infinite;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+.hero-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #00e676, #ffea00, #40c4ff, #00e676);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: blur(20px);
+  opacity: 0.4;
+  animation: heroShimmer 4s linear infinite;
+  z-index: -1;
+}
+@keyframes heroShimmer { to { background-position: 300% center; } }
+@keyframes heroFloat {
+  0%,100% { transform: perspective(500px) rotateX(0deg) translateY(0); }
+  50% { transform: perspective(500px) rotateX(4deg) translateY(-12px); }
+}
+
+.hero-sub {
+  font-size: 1.3rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 40px;
+  font-weight: 600;
+  text-shadow: 0 0 20px rgba(0,200,81,0.4);
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 18px;
+  max-width: 950px;
+  width: 100%;
+}
+.home-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 28px 16px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+.home-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0,200,81,0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.home-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(transparent, rgba(0,200,81,0.1), transparent);
+  animation: cardRotate 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.home-card:hover::before { opacity: 1; }
+.home-card:hover::after { opacity: 1; }
+.home-card:hover {
+  transform: translateY(-12px) scale(1.04) rotateY(5deg);
+  border-color: rgba(0,200,81,0.7);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 30px rgba(0,200,81,0.3), inset 0 0 30px rgba(0,200,81,0.05);
+}
+@keyframes cardRotate { to { transform: rotate(360deg); } }
+.home-card .icon {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 14px;
+  animation: iconBounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+@keyframes iconBounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.1); }
+}
+.home-card:nth-child(2) .icon { animation-delay: -0.4s; }
+.home-card:nth-child(3) .icon { animation-delay: -0.8s; }
+.home-card:nth-child(4) .icon { animation-delay: -1.2s; }
+.home-card:nth-child(5) .icon { animation-delay: -1.6s; }
+.home-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.15rem;
+  color: #fff;
+  position: relative; z-index: 1;
+}
+.home-card p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 6px;
+  position: relative; z-index: 1;
+}
+
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  text-align: center;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #00e676, #ffea00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px rgba(0,200,81,0.4));
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px; height: 4px;
+  margin: 8px auto 0;
+  background: linear-gradient(90deg, #00c851, #ffea00);
+  border-radius: 4px;
+}
+
+/* ===== DARS ===== */
+#dars-screen { max-width: 960px; margin: 0 auto; }
+
+.lesson-progress {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,200,81,0.2);
+  border-radius: 60px;
+  padding: 10px 20px;
+  backdrop-filter: blur(10px);
+}
+.progress-bar-wrap {
+  flex: 1; height: 10px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 5px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00c851, #00e676, #ffea00);
+  border-radius: 5px;
+  transition: width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 0 10px rgba(0,200,81,0.5);
+  position: relative;
+}
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; width: 30px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+  animation: progressGlow 1.5s ease-in-out infinite;
+}
+@keyframes progressGlow { 0%,100%{opacity:0} 50%{opacity:1} }
+.progress-label { font-size: 0.85rem; color: #00e676; font-weight: 700; white-space: nowrap; }
+
+/* ===== TEACHER STAGE — PREMIUM ===== */
+.teacher-stage {
+  background: linear-gradient(160deg, rgba(0,200,81,0.06) 0%, rgba(10,22,40,0.8) 50%, rgba(41,121,255,0.06) 100%);
+  border: 1px solid rgba(0,200,81,0.25);
+  border-radius: 28px;
+  padding: 0;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+}
+.teacher-stage::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #00c851 20%, #00e676 50%, #ffea00 80%, transparent 100%);
+  animation: scanLine 3s linear infinite;
+}
+@keyframes scanLine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.teacher-header {
+  display: flex; align-items: center; gap: 0;
+  padding: 0;
+  position: relative;
+}
+.teacher-avatar-wrap {
+  position: relative;
+  padding: 22px 22px 22px 26px;
+  flex-shrink: 0;
+}
+.teacher-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 3px solid #00c851;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+  background: radial-gradient(circle at 35% 35%, rgba(0,230,118,0.25), rgba(0,200,81,0.05));
+  animation: avatarPulse 3s ease-in-out infinite;
+  box-shadow: 0 0 25px rgba(0,200,81,0.4), 0 0 60px rgba(0,200,81,0.1), inset 0 0 15px rgba(0,200,81,0.1);
+  position: relative;
+  z-index: 1;
+}
+.teacher-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,200,81,0.3);
+  animation: avatarRing 3s ease-in-out infinite;
+}
+@keyframes avatarPulse {
+  0%,100% { box-shadow: 0 0 25px rgba(0,200,81,0.4), 0 0 60px rgba(0,200,81,0.1); transform: scale(1); }
+  50% { box-shadow: 0 0 40px rgba(0,200,81,0.7), 0 0 80px rgba(0,200,81,0.2); transform: scale(1.04); }
+}
+@keyframes avatarRing {
+  0%,100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.teacher-info-block {
+  flex: 1;
+  padding: 22px 26px 22px 0;
+  border-left: 1px solid rgba(0,200,81,0.15);
+  padding-left: 22px;
+}
+.teacher-name-tag {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 4px;
+}
+.teacher-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, #00e676, #ffea00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.3px;
+}
+.teacher-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(0,200,81,0.15);
+  border: 1px solid rgba(0,200,81,0.4);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.68rem;
+  color: #00e676;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  animation: badgePulse 3s ease-in-out infinite;
+}
+@keyframes badgePulse { 0%,100%{opacity:0.7} 50%{opacity:1} }
+.teacher-role {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+  display: flex; align-items: center; gap: 6px;
+}
+.teacher-role::before {
+  content: '';
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #00e676;
+  box-shadow: 0 0 6px #00e676;
+  animation: dotBlink 2s ease-in-out infinite;
+}
+@keyframes dotBlink { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+.teacher-text-wrap {
+  margin: 0 26px 26px;
+}
+.teacher-text {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: rgba(255,255,255,0.88);
+  background: rgba(0,0,0,0.25);
+  border-radius: 0 20px 20px 20px;
+  padding: 22px 26px;
+  border-left: 3px solid #00c851;
+  min-height: 90px;
+  position: relative;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.15), 0 4px 20px rgba(0,0,0,0.2);
+  letter-spacing: 0.1px;
+}
+.teacher-text::before {
+  content: '"';
+  position: absolute;
+  top: 10px; left: 16px;
+  font-size: 3rem;
+  color: rgba(0,200,81,0.2);
+  font-family: Georgia, serif;
+  line-height: 1;
+  pointer-events: none;
+}
+.typing-cursor {
+  display: inline-block;
+  width: 3px; height: 1.1em;
+  background: linear-gradient(180deg, #00e676, #00c851);
+  vertical-align: text-bottom;
+  animation: blink 1s infinite;
+  border-radius: 2px;
+  margin-left: 3px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ===== TEACHER 2 (FERUZBEK) — ERKAK — PREMIUM KO'K DIZAYN ===== */
+.teacher-stage.t2 {
+  background: 
+    linear-gradient(160deg, 
+      rgba(41,121,255,0.10) 0%, 
+      rgba(10,22,40,0.85) 40%, 
+      rgba(64,196,255,0.08) 100%
+    );
+  border: 1px solid rgba(41,121,255,0.35);
+  box-shadow: 
+    0 25px 70px rgba(0,0,0,0.5), 
+    0 0 40px rgba(41,121,255,0.08),
+    inset 0 1px 0 rgba(130,177,255,0.12);
+}
+
+/* Top shimmer line — ko'k gradient */
+.teacher-stage.t2::before {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #1565c0 10%, 
+    #2979ff 30%, 
+    #40c4ff 55%, 
+    #82b1ff 75%, 
+    transparent 100%
+  );
+  animation: scanLineBlue 2.5s linear infinite;
+}
+@keyframes scanLineBlue {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Fon dekorativ chiziqlar */
+.teacher-stage.t2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(41,121,255,0.03) 40px,
+      rgba(41,121,255,0.03) 41px
+    );
+  pointer-events: none;
+}
+
+/* Avatar — erkak, ko'k stil */
+.teacher-stage.t2 .teacher-avatar {
+  border: 3px solid transparent;
+  background: 
+    radial-gradient(circle at 35% 30%, rgba(130,177,255,0.3), rgba(41,121,255,0.08)) padding-box,
+    linear-gradient(135deg, #40c4ff, #2979ff, #82b1ff) border-box;
+  animation: avatarPulseBlue 3s ease-in-out infinite;
+  box-shadow: 
+    0 0 30px rgba(41,121,255,0.5), 
+    0 0 70px rgba(41,121,255,0.15),
+    0 0 5px rgba(64,196,255,0.4),
+    inset 0 0 20px rgba(41,121,255,0.15);
+  font-size: 2.4rem;
+}
+.teacher-stage.t2 .teacher-avatar::after {
+  border: 1.5px solid rgba(64,196,255,0.4);
+  animation: avatarRingBlue 2.5s ease-in-out infinite;
+}
+/* Ikkinchi halqa */
+.teacher-stage.t2 .teacher-avatar-wrap::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100px; height: 100px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(41,121,255,0.2);
+  animation: avatarRingBlue2 3s ease-in-out infinite 0.8s;
+}
+@keyframes avatarPulseBlue {
+  0%,100% { 
+    box-shadow: 0 0 25px rgba(41,121,255,0.5), 0 0 60px rgba(41,121,255,0.12); 
+    transform: scale(1); 
+  }
+  50% { 
+    box-shadow: 0 0 45px rgba(41,121,255,0.8), 0 0 90px rgba(64,196,255,0.25), 0 0 6px rgba(64,196,255,0.5); 
+    transform: scale(1.05); 
+  }
+}
+@keyframes avatarRingBlue {
+  0%,100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes avatarRingBlue2 {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0; }
+  30%,70% { opacity: 0.6; }
+  50% { transform: translate(-50%,-50%) scale(1.2); opacity: 0; }
+}
+
+/* Info blok border ko'k */
+.teacher-stage.t2 .teacher-info-block {
+  border-left: 1px solid rgba(41,121,255,0.2);
+}
+
+/* Ism gradient */
+.teacher-stage.t2 .teacher-name {
+  background: linear-gradient(135deg, #40c4ff 0%, #82b1ff 40%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(64,196,255,0.3));
+  font-size: 1.3rem;
+}
+
+/* Badge — ko'k */
+.teacher-stage.t2 .teacher-badge {
+  background: linear-gradient(135deg, rgba(41,121,255,0.2), rgba(64,196,255,0.1));
+  border: 1px solid rgba(64,196,255,0.5);
+  color: #40c4ff;
+  box-shadow: 0 0 10px rgba(64,196,255,0.15);
+  animation: badgePulseBlue 2s ease-in-out infinite;
+}
+@keyframes badgePulseBlue { 
+  0%,100%{ opacity:0.8; box-shadow: 0 0 8px rgba(64,196,255,0.1); } 
+  50%{ opacity:1; box-shadow: 0 0 16px rgba(64,196,255,0.3); } 
+}
+
+/* Rol indicator */
+.teacher-stage.t2 .teacher-role {
+  color: rgba(130,177,255,0.6);
+}
+.teacher-stage.t2 .teacher-role::before { 
+  background: radial-gradient(circle, #40c4ff, #2979ff); 
+  box-shadow: 0 0 8px #40c4ff; 
+}
+
+/* Matn qutisi */
+.teacher-stage.t2 .teacher-text {
+  border-left: 3px solid transparent;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.25)),
+    linear-gradient(135deg, #2979ff, #40c4ff);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-left: 3px solid;
+  border-image: linear-gradient(180deg, #40c4ff, #2979ff, #1565c0) 1;
+  border-left-color: transparent;
+  border-left: 3px solid #2979ff;
+  background: rgba(10, 20, 50, 0.4);
+  box-shadow: 
+    inset 0 0 40px rgba(41,121,255,0.08),
+    0 4px 25px rgba(0,0,0,0.3);
+}
+.teacher-stage.t2 .teacher-text::before { 
+  color: rgba(41,121,255,0.25);
+}
+
+/* Typing cursor ko'k */
+.teacher-stage.t2 .teacher-text .typing-cursor { 
+  background: linear-gradient(180deg, #40c4ff, #2979ff);
+  box-shadow: 0 0 8px rgba(64,196,255,0.6);
+}
+
+/* Erkak profil badge */
+.male-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, rgba(41,121,255,0.25), rgba(64,196,255,0.15));
+  border: 1px solid rgba(64,196,255,0.4);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 0.65rem;
+  color: #82b1ff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-left: 4px;
+}
+
+/* Step indicator */
+.step-indicator {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin-bottom: 22px; flex-wrap: wrap;
+}
+.step-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  cursor: pointer;
+}
+.step-dot.done { background: rgba(0,200,81,0.5); border-color: #00c851; }
+.step-dot.active { background: #00e676; border-color: #00e676; transform: scale(1.6); box-shadow: 0 0 10px rgba(0,230,118,0.6); }
+.step-dot.video-dot { background: rgba(255,109,0,0.5); border-color: #ff6d00; }
+.step-dot.video-dot.active { background: #ff6d00; border-color: #ff6d00; box-shadow: 0 0 10px rgba(255,109,0,0.6); }
+
+.video-embed {
+  width: 100%; aspect-ratio: 16/9;
+  border-radius: 22px; overflow: hidden;
+  border: 2px solid rgba(255,109,0,0.5);
+  margin: 22px 0;
+  background: #000;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(255,109,0,0.2);
+  position: relative;
+}
+.video-embed::before {
+  content: '▶ VIDEO DARS';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: linear-gradient(135deg, rgba(255,109,0,0.9), rgba(255,234,0,0.9));
+  color: #0a1628;
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.8rem;
+  padding: 5px 16px;
+  letter-spacing: 2px;
+  z-index: 1;
+}
+.video-embed iframe { width:100%; height:100%; border:none; margin-top:28px; height:calc(100% - 28px); }
+
+.lesson-nav {
+  display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;
+  margin-top: 10px;
+}
+.btn-lesson {
+  background: linear-gradient(135deg, #00c851, #007e33);
+  border: none; color: #fff;
+  padding: 13px 32px; border-radius: 50px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.05rem;
+  cursor: pointer; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 6px 20px rgba(0,200,81,0.4);
+  position: relative;
+  overflow: hidden;
+}
+.btn-lesson::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%; width: 60%; height: 200%;
+  background: rgba(255,255,255,0.25);
+  transform: skewX(-20deg);
+  animation: btnShine 3s infinite;
+}
+@keyframes btnShine { 0%{left:-60%} 30%,100%{left:120%} }
+.btn-lesson:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(0,200,81,0.6);
+}
+
+/* ===== BARABAN ===== */
+#baraban-screen { max-width: 1100px; margin: 0 auto; }
+.teams-bar {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 15px;
+  margin-bottom: 25px;
+}
+.team-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 2px solid rgba(0,200,81,0.25);
+  border-radius: 20px; padding: 16px;
+  text-align: center; transition: all 0.4s;
+  backdrop-filter: blur(10px);
+  position: relative; overflow: hidden;
+}
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--yellow));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.team-card.active-team {
+  border-color: #ffea00;
+  box-shadow: 0 0 25px rgba(255,234,0,0.3), inset 0 0 20px rgba(255,234,0,0.05);
+}
+.team-card.active-team::before { opacity: 1; }
+.team-name { font-family: 'Fredoka One', cursive; font-size: 1rem; margin-bottom: 6px; color: rgba(255,255,255,0.9); }
+.team-score { font-family: 'Fredoka One', cursive; font-size: 2.2rem; color: #ffd600; text-shadow: 0 0 15px rgba(255,214,0,0.5); }
+.team-dollars { font-size: 0.8rem; color: #00e676; margin-top: 3px; }
+
+.baraban-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 22px; margin-bottom: 25px;
+}
+.wheel-container {
+  position: relative; width: 360px; height: 360px;
+}
+.wheel-outer-ring {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #00c851, #2979ff, #ffea00, #ff6d00, #d500f9, #ff1744, #00c851
+  );
+  animation: ringRotate 8s linear infinite;
+  filter: blur(3px);
+  opacity: 0.6;
+}
+@keyframes ringRotate { to { transform: rotate(360deg); } }
+.wheel-canvas {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 10px 40px rgba(0,0,0,0.5));
+}
+.wheel-pointer {
+  position: absolute; top: -28px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem; z-index: 10;
+  filter: drop-shadow(0 0 15px #ffea00);
+  animation: pointerGlow 2s ease-in-out infinite;
+}
+@keyframes pointerGlow {
+  0%,100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 12px #ffea00); }
+  50% { transform: translateX(-50%) scale(1.15); filter: drop-shadow(0 0 25px #ffd600) brightness(1.4); }
+}
+
+.spin-btn {
+  background: linear-gradient(135deg, #ff6d00, #ffea00);
+  border: none; color: #0a1628;
+  padding: 18px 55px; border-radius: 50px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 8px 30px rgba(255,109,0,0.5), 0 0 0 0 rgba(255,109,0,0.4);
+  text-transform: uppercase; letter-spacing: 2px;
+  animation: spinBtnPulse 2s ease-in-out infinite;
+  position: relative; overflow: hidden;
+}
+.spin-btn::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%; width: 60%; height: 200%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-20deg);
+  animation: btnShine 2s infinite;
+}
+@keyframes spinBtnPulse {
+  0%,100% { box-shadow: 0 8px 30px rgba(255,109,0,0.5), 0 0 0 0 rgba(255,109,0,0.4); }
+  50% { box-shadow: 0 12px 40px rgba(255,109,0,0.7), 0 0 0 12px rgba(255,109,0,0); }
+}
+.spin-btn:hover { transform: scale(1.07); box-shadow: 0 15px 50px rgba(255,109,0,0.8); }
+.spin-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; animation: none; }
+
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal-box {
+  background: linear-gradient(145deg, #0d2137, #0a1628);
+  border: 3px solid rgba(0,200,81,0.5);
+  border-radius: 28px;
+  padding: 35px;
+  max-width: 600px; width: 100%;
+  position: relative;
+  animation: modalPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(0,200,81,0.15);
+  overflow: hidden;
+}
+.modal-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #00c851, #ffea00, #40c4ff, #00c851);
+  background-size: 300% 100%;
+  animation: heroShimmer 3s linear infinite;
+}
+@keyframes modalPop {
+  from { transform: scale(0.4) rotate(-10deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+.modal-dollar { text-align: center; margin-bottom: 22px; }
+.dollar-badge {
+  display: inline-block;
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.8rem;
+  background: linear-gradient(135deg, #ffd600, #ff6d00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding: 5px 25px;
+  border: 3px solid rgba(255,214,0,0.5);
+  border-radius: 50px;
+  box-shadow: 0 0 30px rgba(255,214,0,0.3);
+  animation: badgeGlow 2s ease-in-out infinite;
+}
+@keyframes badgeGlow {
+  0%,100% { box-shadow: 0 0 20px rgba(255,214,0,0.3); }
+  50% { box-shadow: 0 0 40px rgba(255,214,0,0.6); }
+}
+.modal-question {
+  font-size: 1.2rem; font-weight: 700;
+  line-height: 1.7; color: #fff;
+  text-align: center; margin-bottom: 25px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px; padding: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.modal-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn-modal {
+  padding: 12px 28px; border-radius: 50px; border: none;
+  font-family: 'Fredoka One', cursive; font-size: 1rem;
+  cursor: pointer; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative; overflow: hidden;
+}
+.btn-modal::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%; width: 60%; height: 200%;
+  background: rgba(255,255,255,0.25);
+  transform: skewX(-20deg);
+  animation: btnShine 2.5s infinite;
+}
+.btn-show-answer { background: linear-gradient(135deg, #2979ff, #1565c0); color: #fff; box-shadow: 0 5px 20px rgba(41,121,255,0.4); }
+.btn-correct { background: linear-gradient(135deg, #00c851, #007e33); color: #fff; box-shadow: 0 5px 20px rgba(0,200,81,0.4); }
+.btn-wrong { background: linear-gradient(135deg, #ff1744, #b71c1c); color: #fff; box-shadow: 0 5px 20px rgba(255,23,68,0.4); }
+.btn-modal:hover { transform: translateY(-3px) scale(1.05); }
+.answer-reveal {
+  display: none;
+  background: rgba(0,200,81,0.12);
+  border: 2px solid rgba(0,200,81,0.5);
+  border-radius: 16px; padding: 18px;
+  margin: 15px 0;
+  font-size: 1.05rem; font-weight: 700;
+  color: #00e676; text-align: center;
+  animation: slideDown 0.4s ease;
+}
+@keyframes slideDown { from{opacity:0;transform:translateY(-15px)} to{opacity:1;transform:translateY(0)} }
+.answer-reveal.show { display: block; }
+
+#savol-javob-screen { max-width: 900px; margin: 0 auto; }
+.sj-team-select {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin-bottom: 25px;
+}
+.sj-team-btn {
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(0,200,81,0.25);
+  color: #fff; padding: 13px; border-radius: 16px;
+  cursor: pointer; font-family: 'Fredoka One', cursive; font-size: 0.95rem;
+  transition: all 0.3s; text-align: center;
+}
+.sj-team-btn:hover, .sj-team-btn.selected {
+  border-color: #ffea00;
+  background: rgba(255,234,0,0.1);
+  box-shadow: 0 0 20px rgba(255,234,0,0.2);
+  transform: translateY(-2px);
+}
+.dollar-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 15px;
+  margin-bottom: 25px;
+}
+.dollar-btn {
+  aspect-ratio: 1.5; border: none; border-radius: 20px;
+  font-family: 'Fredoka One', cursive; font-size: 2rem;
+  cursor: pointer; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+.dollar-btn::before {
+  content: '$';
+  position: absolute; top: 6px; left: 12px;
+  font-size: 0.9rem; opacity: 0.6;
+}
+.dollar-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%; width: 60%; height: 200%;
+  background: rgba(255,255,255,0.25);
+  transform: skewX(-20deg);
+  animation: btnShine 3s infinite;
+}
+.dollar-btn.d1 { background: linear-gradient(135deg, #546e7a, #263238); color: #90a4ae; }
+.dollar-btn.d2 { background: linear-gradient(135deg, #00c851, #007e33); color: #fff; }
+.dollar-btn.d5 { background: linear-gradient(135deg, #2979ff, #1565c0); color: #fff; }
+.dollar-btn.d10 { background: linear-gradient(135deg, #d500f9, #7b1fa2); color: #fff; }
+.dollar-btn.d20 { background: linear-gradient(135deg, #ff1744, #b71c1c); color: #fff; }
+.dollar-btn.d50 { background: linear-gradient(135deg, #ff6d00, #e65100); color: #fff; }
+.dollar-btn:hover { transform: scale(1.08) translateY(-5px) rotate(-2deg); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }
+.dollar-btn:disabled, .dollar-btn.used { opacity: 0.25; cursor: not-allowed; transform: none !important; }
+
+#maqollar-screen { max-width: 900px; margin: 0 auto; }
+.maqol-team-select { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 25px; }
+.maqol-team-btn {
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(0,200,81,0.25);
+  color: #fff; padding: 13px; border-radius: 16px;
+  cursor: pointer; font-family: 'Fredoka One', cursive; font-size: 0.95rem;
+  transition: all 0.3s; text-align: center;
+}
+.maqol-team-btn.selected { border-color: #ffea00; background: rgba(255,234,0,0.1); box-shadow: 0 0 20px rgba(255,234,0,0.2); }
+.maqol-dollar-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 25px; }
+.maqol-d-btn {
+  padding: 18px; border-radius: 18px; border: none;
+  font-family: 'Fredoka One', cursive; font-size: 1.5rem;
+  cursor: pointer; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3); position: relative; overflow: hidden;
+}
+.maqol-d-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%; width: 60%; height: 200%;
+  background: rgba(255,255,255,0.2);
+  transform: skewX(-20deg);
+  animation: btnShine 3s infinite;
+}
+.maqol-d-btn.d1 { background: linear-gradient(135deg, #546e7a, #263238); color: #90a4ae; }
+.maqol-d-btn.d2 { background: linear-gradient(135deg, #00c851, #007e33); color: #fff; }
+.maqol-d-btn.d5 { background: linear-gradient(135deg, #2979ff, #1565c0); color: #fff; }
+.maqol-d-btn.d10 { background: linear-gradient(135deg, #d500f9, #7b1fa2); color: #fff; }
+.maqol-d-btn.d20 { background: linear-gradient(135deg, #ff1744, #b71c1c); color: #fff; }
+.maqol-d-btn:hover { transform: scale(1.07) translateY(-4px); }
+.maqol-d-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+.maqol-card {
+  background: linear-gradient(145deg, rgba(0,200,81,0.08), rgba(41,121,255,0.05));
+  border: 2px solid rgba(0,200,81,0.35);
+  border-radius: 24px; padding: 30px; margin-bottom: 20px;
+  display: none;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+}
+.maqol-card.show { display: block; animation: modalPop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.maqol-half { font-size: 1.5rem; font-weight: 800; color: #ffea00; margin-bottom: 18px; text-align: center; text-shadow: 0 0 20px rgba(255,234,0,0.4); }
+.maqol-input-wrap { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+.maqol-input {
+  flex: 1; padding: 13px 20px; border-radius: 14px;
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(0,200,81,0.35);
+  color: #fff; font-family: 'Baloo 2', cursive;
+  font-size: 1rem; font-weight: 700;
+  outline: none; min-width: 200px;
+  transition: border-color 0.3s;
+}
+.maqol-input:focus { border-color: #00e676; box-shadow: 0 0 15px rgba(0,230,118,0.2); }
+.btn-check {
+  background: linear-gradient(135deg, #00c851, #007e33);
+  border: none; color: #fff; padding: 13px 25px;
+  border-radius: 14px; font-family: 'Fredoka One', cursive;
+  font-size: 1rem; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 5px 20px rgba(0,200,81,0.4);
+}
+.btn-check:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,200,81,0.6); }
+.maqol-full {
+  display: none;
+  background: rgba(0,200,81,0.12);
+  border: 2px solid rgba(0,200,81,0.4);
+  border-radius: 14px; padding: 15px;
+  margin-top: 12px; font-size: 1.1rem;
+  color: #00e676; font-weight: 700; text-align: center;
+}
+.maqol-full.show { display: block; animation: slideDown 0.4s; }
+.btn-tuliq {
+  background: linear-gradient(135deg, #2979ff, #1565c0);
+  border: none; color: #fff; padding: 11px 24px;
+  border-radius: 14px; font-family: 'Fredoka One', cursive;
+  font-size: 0.95rem; cursor: pointer; transition: all 0.3s;
+  margin-top: 10px; box-shadow: 0 5px 20px rgba(41,121,255,0.4);
+}
+.btn-tuliq:hover { transform: translateY(-2px); }
+
+#topishmoq-screen { max-width: 900px; margin: 0 auto; }
+.riddle-team-select { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 25px; }
+.riddle-team-btn {
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(0,200,81,0.25);
+  color: #fff; padding: 13px; border-radius: 16px;
+  cursor: pointer; font-family: 'Fredoka One', cursive; font-size: 0.95rem;
+  transition: all 0.3s; text-align: center;
+}
+.riddle-team-btn.selected { border-color: #ffea00; background: rgba(255,234,0,0.1); box-shadow: 0 0 20px rgba(255,234,0,0.2); }
+.riddle-ball-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-bottom: 25px; }
+.riddle-b-btn {
+  aspect-ratio: 1; border-radius: 50%; border: none;
+  font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+  cursor: pointer; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  position: relative;
+}
+.riddle-b-btn::after {
+  content: '';
+  position: absolute;
+  top: 15%; left: 15%; width: 35%; height: 35%;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  filter: blur(4px);
+}
+.riddle-b-btn.b1 { background: radial-gradient(circle at 35% 35%, #69f0ae, #00c851, #007e33); }
+.riddle-b-btn.b2 { background: radial-gradient(circle at 35% 35%, #ffeb3b, #ffc107, #ff6d00); }
+.riddle-b-btn.b5 { background: radial-gradient(circle at 35% 35%, #82b1ff, #2979ff, #1565c0); }
+.riddle-b-btn.b10 { background: radial-gradient(circle at 35% 35%, #ea80fc, #d500f9, #7b1fa2); }
+.riddle-b-btn.b20 { background: radial-gradient(circle at 35% 35%, #ff8a80, #ff1744, #b71c1c); }
+.riddle-b-btn:hover { transform: scale(1.15) translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+.riddle-b-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: none !important; }
+
+.riddle-card {
+  background: linear-gradient(145deg, rgba(0,200,81,0.08), rgba(41,121,255,0.05));
+  border: 2px solid rgba(0,200,81,0.35);
+  border-radius: 24px; padding: 30px; display: none;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+}
+.riddle-card.show { display: block; animation: modalPop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.riddle-ball-badge {
+  text-align: center; margin-bottom: 15px;
+  font-family: 'Fredoka One', cursive; font-size: 1.6rem;
+  color: #ffea00; text-shadow: 0 0 15px rgba(255,234,0,0.5);
+}
+.riddle-text { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 22px; color: #fff; line-height: 1.7; }
+.riddle-answer-btn {
+  display: block; margin: 0 auto;
+  background: linear-gradient(135deg, #2979ff, #1565c0);
+  border: none; color: #fff; padding: 13px 32px;
+  border-radius: 50px; font-family: 'Fredoka One', cursive;
+  font-size: 1.05rem; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 5px 20px rgba(41,121,255,0.4);
+}
+.riddle-answer-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(41,121,255,0.6); }
+.riddle-answer-reveal {
+  display: none; margin-top: 15px;
+  background: rgba(0,200,81,0.12);
+  border: 2px solid rgba(0,200,81,0.4);
+  border-radius: 14px; padding: 15px;
+  text-align: center; font-size: 1.2rem;
+  font-weight: 800; color: #00e676;
+  text-shadow: 0 0 10px rgba(0,230,118,0.4);
+}
+.riddle-answer-reveal.show { display: block; animation: slideDown 0.4s; }
+.riddle-actions { display: flex; gap: 12px; justify-content: center; margin-top: 15px; flex-wrap: wrap; }
+
+.score-panel {
+  position: fixed; top: 72px; right: 15px;
+  background: rgba(10,22,40,0.92);
+  border: 2px solid rgba(0,200,81,0.35);
+  border-radius: 18px; padding: 12px 16px;
+  z-index: 999; min-width: 150px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 20px rgba(0,200,81,0.1);
+}
+.score-panel h4 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.8rem; color: #00e676;
+  margin-bottom: 10px; text-align: center;
+  letter-spacing: 1px;
+}
+.sp-team { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; font-size: 0.85rem; }
+.sp-name { color: rgba(255,255,255,0.7); font-weight: 700; }
+.sp-score { color: #ffd600; font-family: 'Fredoka One', cursive; font-size: 1.15rem; text-shadow: 0 0 10px rgba(255,214,0,0.4); }
+
+.toast {
+  position: fixed; bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  padding: 15px 40px; border-radius: 50px;
+  font-family: 'Fredoka One', cursive; font-size: 1.4rem;
+  z-index: 3000; transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.correct { background: linear-gradient(135deg, #00c851, #007e33); color: #fff; box-shadow: 0 10px 40px rgba(0,200,81,0.6); }
+.toast.wrong { background: linear-gradient(135deg, #ff1744, #b71c1c); color: #fff; box-shadow: 0 10px 40px rgba(255,23,68,0.6); }
+
+.firework { position: fixed; pointer-events: none; z-index: 9999; }
+
+.current-team-badge {
+  text-align: center; margin-bottom: 15px;
+  padding: 10px 20px;
+  background: rgba(255,234,0,0.08);
+  border: 1px solid rgba(255,234,0,0.3);
+  border-radius: 50px;
+  display: inline-block;
+  font-size: 0.92rem; color: rgba(255,255,255,0.7);
+}
+.current-team-badge strong { color: #ffea00; font-family: 'Fredoka One', cursive; font-size: 1.1rem; }
+.current-team-wrap { text-align: center; margin-bottom: 15px; }
+
+@media(max-width:600px) {
+  .dollar-grid { grid-template-columns: repeat(2,1fr); }
+  .riddle-ball-grid { grid-template-columns: repeat(3,1fr); }
+  .teams-bar { grid-template-columns: 1fr; }
+  .score-panel { display: none; }
+  .wheel-container { width: 300px; height: 300px; }
+  .creator-banner { flex-direction: column; gap: 12px; }
+  .teacher-header { flex-direction: column; align-items: flex-start; }
+  .teacher-info-block { border-left: none; border-top: 1px solid rgba(0,200,81,0.15); padding: 16px 22px; }
+  .teacher-avatar-wrap { padding-bottom: 0; }
+}
+
+.glow-green { color: #00e676; text-shadow: 0 0 15px rgba(0,230,118,0.5); }
+.glow-yellow { color: #ffea00; text-shadow: 0 0 15px rgba(255,234,0,0.5); }
+
+.stars-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+.star {
+  position: absolute; border-radius: 50%;
+  background: #fff;
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.4); }
+}
+</style>
+</head>
+<body>
+
+<div class="stars-layer" id="stars"></div>
+
+<div class="bg-canvas">
+  <div class="bg-circle"></div>
+  <div class="bg-circle"></div>
+  <div class="bg-circle"></div>
+  <div class="bg-circle"></div>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<div class="score-panel">
+  <h4>🏆 NATIJALAR</h4>
+  <div class="sp-team"><span class="sp-name" id="sp1-name">Yashil</span><span class="sp-score" id="sp1-score">$0</span></div>
+  <div class="sp-team"><span class="sp-name" id="sp2-name">Ko'k</span><span class="sp-score" id="sp2-score">$0</span></div>
+  <div class="sp-team"><span class="sp-name" id="sp3-name">Sariq</span><span class="sp-score" id="sp3-score">$0</span></div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">🌿 Tabiatni Asraymiz</div>
+    <div class="nav-btns">
+      <button class="nav-btn active" onclick="showScreen('home')">🏠 Bosh</button>
+      <button class="nav-btn" onclick="showScreen('dars')">📚 Dars</button>
+      <button class="nav-btn" onclick="showScreen('baraban')">🎡 Baraban</button>
+      <button class="nav-btn" onclick="showScreen('savol-javob')">❓ Savol-Javob</button>
+      <button class="nav-btn" onclick="showScreen('maqollar')">📜 Maqollar</button>
+      <button class="nav-btn" onclick="showScreen('topishmoq')">🧩 Topishmoq</button>
+    </div>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- HOME -->
+<div id="home-screen" class="screen active">
+  <div class="creator-banner">
+    <div class="creator-card">
+      <div class="creator-avatar">👦</div>
+      <div>
+        <div class="creator-name">Omontoshev Ozodbek</div>
+        <div class="creator-label">✨ Loyiha muallifi</div>
+      </div>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar">👦</div>
+      <div>
+        <div class="creator-name">Botirov Feruzbek</div>
+        <div class="creator-label">✨ Loyiha muallifi</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-title" data-text="🌍 Biz Tabiatni Asraymiz!">🌍 Biz Tabiatni Asraymiz!</div>
+  <div class="hero-sub">Tabiat — bizning uyimiz. Uni birga asraymiz! 🌱</div>
+  
+  <div class="home-cards">
+    <div class="home-card" onclick="showScreen('dars')">
+      <span class="icon">📚</span>
+      <h3>Dars</h3>
+      <p>Tabiat haqida o'rgan</p>
+    </div>
+    <div class="home-card" onclick="showScreen('baraban')">
+      <span class="icon">🎡</span>
+      <h3>Baraban O'yini</h3>
+      <p>Jamoaviy musobaqa</p>
+    </div>
+    <div class="home-card" onclick="showScreen('savol-javob')">
+      <span class="icon">❓</span>
+      <h3>Savol-Javob</h3>
+      <p>Dollar uchun javob ber</p>
+    </div>
+    <div class="home-card" onclick="showScreen('maqollar')">
+      <span class="icon">📜</span>
+      <h3>Maqollar</h3>
+      <p>Maqolni to'ldiring</p>
+    </div>
+    <div class="home-card" onclick="showScreen('topishmoq')">
+      <span class="icon">🧩</span>
+      <h3>Topishmoqlar</h3>
+      <p>Topishmoq yeching</p>
+    </div>
+  </div>
+</div>
+
+<!-- DARS -->
+<div id="dars-screen" class="screen">
+  <div class="section-title">📚 Tabiat Darsi</div>
+
+  <div class="step-indicator" id="step-dots"></div>
+
+  <div class="lesson-progress">
+    <span style="font-size:0.85rem;color:rgba(255,255,255,0.4);font-weight:700;">DARS</span>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="lesson-progress" style="width:0%"></div></div>
+    <span class="progress-label" id="lesson-label">0 / 10</span>
+  </div>
+
+  <!-- Teacher 1 — Ozodbek (yashil) -->
+  <div class="teacher-stage" id="teacher1-stage">
+    <div class="teacher-header">
+      <div class="teacher-avatar-wrap">
+        <div class="teacher-avatar">👨‍🏫</div>
+      </div>
+      <div class="teacher-info-block">
+        <div class="teacher-name-tag">
+          <div class="teacher-name">Omontoshev Ozodbek</div>
+          <div class="teacher-badge">🟢 JONLI</div>
+        </div>
+        <div class="teacher-role">Ekologiya o'qituvchisi</div>
+      </div>
+    </div>
+    <div class="teacher-text-wrap">
+      <div class="teacher-text" id="teacher1-text">
+        <span id="t1-content"></span><span class="typing-cursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-embed" id="lesson-video" style="display:none">
+    <iframe src="https://www.youtube.com/embed/6W6CjZulsyU?rel=0&si=Lgt-ldheAQcCLRO3" allowfullscreen></iframe>
+  </div>
+
+  <!-- Teacher 2 — Feruzbek (erkak, ko'k premium dizayn) -->
+  <div class="teacher-stage t2" id="teacher2-stage" style="display:none">
+    <div class="teacher-header">
+      <div class="teacher-avatar-wrap">
+        <!-- Erkak o'qituvchi avatari -->
+        <div class="teacher-avatar" style="font-size:2.4rem;">👨‍💼</div>
+      </div>
+      <div class="teacher-info-block">
+        <div class="teacher-name-tag">
+          <div class="teacher-name">Botirov Feruzbek</div>
+          <div class="teacher-badge">🔵 JONLI</div>
+          
+        </div>
+        <div class="teacher-role">Tabiat o'qituvchisi</div>
+      </div>
+    </div>
+    <div class="teacher-text-wrap">
+      <div class="teacher-text" id="teacher2-text">
+        <span id="t2-content"></span><span class="typing-cursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-nav">
+    <button class="btn-lesson" id="prev-lesson" onclick="prevLesson()" style="background:rgba(255,255,255,0.08);box-shadow:none;">⬅ Oldingi</button>
+    <button class="btn-lesson" id="next-lesson" onclick="nextLesson()">Keyingi ➡</button>
+  </div>
+</div>
+
+<!-- BARABAN -->
+<div id="baraban-screen" class="screen">
+  <div class="section-title">🎡 Baraban O'yini</div>
+
+  <div class="teams-bar">
+    <div class="team-card" id="bteam1">
+      <div class="team-name">🌱 Yashil Jamoa</div>
+      <div class="team-score" id="bscore1">$0</div>
+      <div class="team-dollars" id="bdollars1">0 dollar</div>
+    </div>
+    <div class="team-card" id="bteam2">
+      <div class="team-name">🌊 Ko'k Jamoa</div>
+      <div class="team-score" id="bscore2">$0</div>
+      <div class="team-dollars" id="bdollars2">0 dollar</div>
+    </div>
+    <div class="team-card" id="bteam3">
+      <div class="team-name">☀️ Sariq Jamoa</div>
+      <div class="team-score" id="bscore3">$0</div>
+      <div class="team-dollars" id="bdollars3">0 dollar</div>
+    </div>
+  </div>
+
+  <div class="current-team-wrap">
+    <span class="current-team-badge">Navbat: <strong id="current-team-name">Yashil Jamoa</strong></span>
+  </div>
+
+  <div class="baraban-wrap">
+    <div class="wheel-container">
+      <div class="wheel-outer-ring"></div>
+      <div class="wheel-pointer">▼</div>
+      <canvas id="wheel" class="wheel-canvas" width="360" height="360"></canvas>
+    </div>
+    <button class="spin-btn" id="spin-btn" onclick="spinWheel()">🎡 AYLANDIR!</button>
+  </div>
+  
+  <div style="text-align:center;margin-top:10px">
+    <button class="btn-lesson" onclick="resetBaraban()" style="background:rgba(255,255,255,0.08);padding:11px 28px;font-size:0.9rem;box-shadow:none;">🔄 Yangi O'yin</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="question-modal">
+  <div class="modal-box">
+    <div class="modal-dollar"><span class="dollar-badge" id="modal-dollar-badge">$10</span></div>
+    <div class="modal-question" id="modal-question-text">Savol...</div>
+    <div class="answer-reveal" id="modal-answer-reveal"></div>
+    <div class="modal-actions">
+      <button class="btn-modal btn-show-answer" onclick="showModalAnswer()">👁 Javobni ko'r</button>
+      <button class="btn-modal btn-correct" onclick="markAnswer(true)">✅ To'g'ri</button>
+      <button class="btn-modal btn-wrong" onclick="markAnswer(false)">❌ Noto'g'ri</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVOL JAVOB -->
+<div id="savol-javob-screen" class="screen">
+  <div class="section-title">❓ Savol-Javob</div>
+  <div style="color:rgba(255,255,255,0.5);margin-bottom:12px;font-size:0.9rem;text-align:center">Guruhni tanlang:</div>
+  <div class="sj-team-select">
+    <button class="sj-team-btn selected" id="sj-t1" onclick="selectSJTeam(0)">🌱 Yashil</button>
+    <button class="sj-team-btn" id="sj-t2" onclick="selectSJTeam(1)">🌊 Ko'k</button>
+    <button class="sj-team-btn" id="sj-t3" onclick="selectSJTeam(2)">☀️ Sariq</button>
+  </div>
+  <div style="color:rgba(255,255,255,0.5);margin-bottom:12px;font-size:0.9rem;text-align:center">Dollar miqdorini tanlang:</div>
+  <div class="dollar-grid">
+    <button class="dollar-btn d1" onclick="openSJQuestion(1)">1</button>
+    <button class="dollar-btn d2" onclick="openSJQuestion(2)">2</button>
+    <button class="dollar-btn d5" onclick="openSJQuestion(5)">5</button>
+    <button class="dollar-btn d10" onclick="openSJQuestion(10)">10</button>
+    <button class="dollar-btn d20" onclick="openSJQuestion(20)">20</button>
+    <button class="dollar-btn d50" onclick="openSJQuestion(50)">50</button>
+  </div>
+  <div style="text-align:center;margin-top:15px">
+    <button class="btn-lesson" onclick="resetSJQuestions()" style="background:rgba(255,255,255,0.08);padding:11px 28px;font-size:0.9rem;box-shadow:none;">🔄 Savollarni yangilash</button>
+  </div>
+</div>
+
+<!-- MAQOLLAR -->
+<div id="maqollar-screen" class="screen">
+  <div class="section-title">📜 Maqollar</div>
+  <div style="color:rgba(255,255,255,0.5);margin-bottom:12px;font-size:0.9rem;text-align:center">Guruhni tanlang:</div>
+  <div class="maqol-team-select">
+    <button class="maqol-team-btn selected" id="mq-t1" onclick="selectMaqolTeam(0)">🌱 Yashil</button>
+    <button class="maqol-team-btn" id="mq-t2" onclick="selectMaqolTeam(1)">🌊 Ko'k</button>
+    <button class="maqol-team-btn" id="mq-t3" onclick="selectMaqolTeam(2)">☀️ Sariq</button>
+  </div>
+  <div style="color:rgba(255,255,255,0.5);margin-bottom:12px;font-size:0.9rem;text-align:center">Dollar miqdorini tanlang:</div>
+  <div class="maqol-dollar-grid">
+    <button class="maqol-d-btn d1" onclick="openMaqol(1)">$1</button>
+    <button class="maqol-d-btn d2" onclick="openMaqol(2)">$2</button>
+    <button class="maqol-d-btn d5" onclick="openMaqol(5)">$5</button>
+    <button class="maqol-d-btn d10" onclick="openMaqol(10)">$10</button>
+    <button class="maqol-d-btn d20" onclick="openMaqol(20)">$20</button>
+  </div>
+  <div class="maqol-card" id="maqol-card">
+    <div style="text-align:center;margin-bottom:12px">
+      <span class="dollar-badge" id="maqol-dollar-show">$1</span>
+    </div>
+    <div class="maqol-half" id="maqol-half-text">Maqolning yarimi...</div>
+    <div class="maqol-input-wrap">
+      <input class="maqol-input" id="maqol-input" placeholder="Qolgan qismini yozing..." />
+      <button class="btn-check" onclick="checkMaqol()">✅ Tekshir</button>
+    </div>
+    <div style="text-align:center">
+      <button class="btn-tuliq" onclick="showFullMaqol()">📖 To'liq ko'r</button>
+    </div>
+    <div class="maqol-full" id="maqol-full-text"></div>
+  </div>
+</div>
+
+<!-- TOPISHMOQ -->
+<div id="topishmoq-screen" class="screen">
+  <div class="section-title">🧩 Topishmoqlar</div>
+  <div style="color:rgba(255,255,255,0.5);margin-bottom:12px;font-size:0.9rem;text-align:center">Guruhni tanlang:</div>
+  <div class="riddle-team-select">
+    <button class="riddle-team-btn selected" id="rd-t1" onclick="selectRiddleTeam(0)">🌱 Yashil</button>
+    <button class="riddle-team-btn" id="rd-t2" onclick="selectRiddleTeam(1)">🌊 Ko'k</button>
+    <button class="riddle-team-btn" id="rd-t3" onclick="selectRiddleTeam(2)">☀️ Sariq</button>
+  </div>
+  <div style="color:rgba(255,255,255,0.5);margin-bottom:12px;font-size:0.9rem;text-align:center">Ball darajasini tanlang:</div>
+  <div class="riddle-ball-grid">
+    <button class="riddle-b-btn b1" onclick="openRiddle(1)">1⭐</button>
+    <button class="riddle-b-btn b2" onclick="openRiddle(2)">2⭐</button>
+    <button class="riddle-b-btn b5" onclick="openRiddle(5)">5⭐</button>
+    <button class="riddle-b-btn b10" onclick="openRiddle(10)">10⭐</button>
+    <button class="riddle-b-btn b20" onclick="openRiddle(20)">20⭐</button>
+  </div>
+  <div style="text-align:center;margin-bottom:22px">
+    <button class="btn-lesson" onclick="resetRiddles()" style="background:rgba(255,255,255,0.08);padding:11px 28px;font-size:0.9rem;box-shadow:none;">🔄 Yangilash</button>
+  </div>
+  <div class="riddle-card" id="riddle-card">
+    <div class="riddle-ball-badge" id="riddle-ball-show">1 ⭐</div>
+    <div class="riddle-text" id="riddle-text">Topishmoq...</div>
+    <button class="riddle-answer-btn" onclick="showRiddleAnswer()">👁 Javobni ko'r</button>
+    <div class="riddle-answer-reveal" id="riddle-answer">Javob: ...</div>
+    <div class="riddle-actions">
+      <button class="btn-modal btn-correct" onclick="riddleMark(true)">✅ To'g'ri</button>
+      <button class="btn-modal btn-wrong" onclick="riddleMark(false)">❌ Noto'g'ri</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const container = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = 1+Math.random()*2.5;
+    s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${-Math.random()*5}s;`;
+    container.appendChild(s);
+  }
+})();
+
+const teams = [
+  {name:"🌱 Yashil Jamoa", score:0},
+  {name:"🌊 Ko'k Jamoa", score:0},
+  {name:"☀️ Sariq Jamoa", score:0}
+];
+
+const allQuestions = {
+  1: [
+    {q:"Tabiat nima?", a:"Tabiat — bu bizni o'rab turgan barcha tirik va jonsiz narsalar: havo, suv, yer, o'simliklar, hayvonlar majmui."},
+    {q:"Daraxt nima beradi?", a:"Daraxt kislorod, soya, meva va yog'och beradi. U havoni tozalaydi."},
+    {q:"Suv hayot uchun kerakmi?", a:"Ha, suv hayot uchun mutlaqo zarur. Suvsiz hech qanday tirik mavjudot yashay olmaydi."},
+    {q:"Ekologiya nimani o'rganadi?", a:"Ekologiya — tirik organizmlarning bir-biri va atrof-muhit bilan munosabatini o'rganuvchi fan."},
+    {q:"Atmosfera nima?", a:"Atmosfera — Yer sayyorasini o'rab turgan havo qatlami. U bizni kosmik nurlanishdan himoya qiladi."},
+    {q:"Qayta ishlash belgisi nimani anglatadi?", a:"Qayta ishlash belgisi (♻️) chiqindilarni qayta ishlab, yangi mahsulot yaratish mumkinligini bildiradi."},
+  ],
+  2: [
+    {q:"Axlatni yerga tashlash mumkinmi?", a:"Yo'q, axlatni yerga tashlash mumkin emas. Bu tabiatni ifloslantiradi va tuproq, suvga zarar yetkazadi."},
+    {q:"Havoni nima ifloslantiradi?", a:"Zavodlar tutuni, avtomobil gazlari, chiqindilarni yoqish va kimyoviy moddalar havoni ifloslantiradi."},
+    {q:"Daraxt ekish foydalimi?", a:"Ha, juda foydali. Daraxtlar kislorod beradi, havoni tozalaydi, tuproqni mustahkamlaydi."},
+    {q:"Ozon qatlami nima vazifa bajaradi?", a:"Ozon qatlami Quyoshning zararli ultrabinafsha nurlarini ushlab qoladi va Yerdagi hayotni himoya qiladi."},
+    {q:"Nima uchun suv resurslarini tejash kerak?", a:"Chuchuk suv cheklangan. Uni tejash kelajak avlodlar uchun bu bebaho resursni saqlab qolish demakdir."},
+    {q:"Chiqindilarni saralashdan maqsad nima?", a:"Saralangan chiqindilar qayta ishlanishi, yer polishini kamaytirishi va resurslarni tejashi mumkin."},
+  ],
+  5: [
+    {q:"Suvni qanday tejash mumkin?", a:"Kranlarni yopiq ushlab, qisqa dush qabul qilib, tomchi sug'orish usulini qo'llab suvni tejash mumkin."},
+    {q:"Nima uchun gullarni uzmaslik kerak?", a:"Gullar ekotizimning muhim qismi — ular hasharotlarni oziqlantirib changlanishni ta'minlaydi."},
+    {q:"Tabiatni asrash uchun uyda nima qilish mumkin?", a:"Elektr va suvni tejash, chiqindilarni saralash, daraxt ekish, kam plastik ishlatish."},
+    {q:"Iqlim o'zgarishi tabiatga qanday ta'sir qiladi?", a:"Muzliklar eriydi, dengiz sathi ko'tariladi, harorat oshadi, ba'zi turlar yo'q bo'lib ketishi xavfi paydo bo'ladi."},
+    {q:"Daraxtlarning havoni tozalashdagi roli qanday?", a:"Daraxtlar CO2 ni yutib, kislorod chiqaradi. Shu bilan ular havo ifloslanishini kamaytiradi."},
+    {q:"Plastik paketlar nega zararli hisoblanadi?", a:"Plastik paketlar yuz yillab parchalanmaydi, dengizlarni ifloslantiradi va hayvonlarga zarar yetkazadi."},
+  ],
+  10: [
+    {q:"Plastik chiqindilar tabiatga qanday zarar beradi?", a:"Plastik tuproq va suvga singadi, hayvonlar uni yeb zaharlanadi, oziq-ovqat zanjiriga kirib inson salomatligiga ham zarar yetkazadi."},
+    {q:"Nima uchun hayvonlarni asrash kerak?", a:"Hayvonlar ekotizimning muvozanatini saqlab turadi. Har bir tur yo'qolishi butun tizimni buzishi mumkin."},
+    {q:"'Biz tabiatni asraymiz' degan gapni tushuntiring.", a:"Bu shior bizning tabiatga nisbatan mas'uliyatimizni bildiradi — kelajak avlodlar uchun yashil Yerni saqlash vazifamizni."},
+    {q:"Inson faoliyati hayvonot dunyosiga qanday xavf tug'diradi?", a:"Yashash muhitlarining yo'q qilinishi, ov qilish, iqlim o'zgarishi ko'plab tur va hayvonlarni yo'q bo'lib ketish xavfiga qo'ymoqda."},
+    {q:"Qayta tiklanuvchi energiya manbalariga misollar keltiring.", a:"Quyosh panellari, shamol turbinalari, suv elektr stansiyalari, geotermal va to'lqin energiyasi."},
+    {q:"'Yashil iqtisodiyot' tushunchasini izohlang.", a:"Yashil iqtisodiyot — atrof-muhitga minimal zarar yetkazgan holda iqtisodiy o'sishni ta'minlaydigan tizim."},
+  ],
+  20: [
+    {q:"Maktabda tabiatni asrash uchun qanday ishlar qilish mumkin?", a:"Daraxt ekish, chiqindilarni saralash, suv va energiyani tejash, ekologik darslar o'tkazish, laboratoriyalar yaratish."},
+    {q:"Agar siz ekolog bo'lsangiz nima qilardingiz?", a:"Chiqindi kamaytirishni taklif qilardim, qayta tiklanuvchi energiyani joriy etardim, qo'riqxonalar tashkil etardim."},
+    {q:"Kelajak uchun tabiatni saqlash nega muhim?", a:"Kelajak avlodlar ham toza havo, suv va tabiiy resurslardan foydalanish huquqiga ega. Biz ularning merosini asrashimiz shart."},
+    {q:"Agar shaharda havo ifloslanishi kuchaysa, uni kamaytirish uchun qanday choralar ko'rish kerak?", a:"Jamoat transportini rivojlantirish, elektr avtomobillarga o'tish, zavodlarga filtrlar o'rnatish, ko'kalamzorlashtirish."},
+    {q:"Tabiatni asrashda maktab o'quvchilarining o'rni qanday?", a:"O'quvchilar ekologik tarbiya oladi, ota-onalarga ta'sir qiladi, kelajakda siyosatchi va olimlar bo'ladi."},
+    {q:"Kelajak avlod uchun ekologik muammolarni hal qilish nega muhim?", a:"Hozir hal qilmasak, iqlim o'zgarishi, suv tanqisligi va biom xilma-xilligining yo'q bo'lishi kelajak avlod hayotini xavf ostiga qo'yadi."},
+  ],
+  50: [
+    {q:"Antropogen omillar deb nimaga aytiladi va uning 3 ta misolini keltiring?", a:"Inson faoliyati natijasida tabiatga yetkaziladigan ta'sirlar. Misol: zavodlar, avtomobillar, o'rmonlarni kesish."},
+    {q:"Biosfera nima va uning qanday qatlamlari bor?", a:"Biosfera — Yerdagi barcha tirik organizmlar yashash maydoni. U litosfera, gidrosfera va atmosferaning bir qismini o'z ichiga oladi."},
+  ]
+};
+
+const maqollar = {
+  1: [
+    {half:"Suv —", full:"Suv — hayot manbai."},
+    {half:"Yer boyligi —", full:"Yer boyligi — el boyligi."},
+    {half:"Daraxt ekkan...", full:"Daraxt ekkan soyasida o'tirar."},
+    {half:"Tabiat —", full:"Tabiat — bebaho ne'mat."},
+  ],
+  2: [
+    {half:"Bir tup daraxt...", full:"Bir tup daraxt ming nafas beradi."},
+    {half:"Suvni asragan...", full:"Suvni asragan hayotni asrar."},
+    {half:"Yerga mehr —", full:"Yerga mehr — elga mehr."},
+    {half:"Toza havo —", full:"Toza havo — sog'liq garovi."},
+  ],
+  5: [
+    {half:"Daraxt kesgan bir kun yashar,", full:"Daraxt kesgan bir kun yashar, daraxt ekgan yuz yil yashar."},
+    {half:"Bulog'ing toza bo'lsa,", full:"Bulog'ing toza bo'lsa, ko'ngling toza bo'lur."},
+    {half:"Tabiatni asra,", full:"Tabiatni asra, kelajakni asra."},
+    {half:"Yashil makon —", full:"Yashil makon — tinch makon."},
+    {half:"Qushlar bor joyda...", full:"Qushlar bor joyda bahor bor."},
+  ],
+  10: [
+    {half:"Ona yerga ozor bergan,", full:"Ona yerga ozor bergan, o'ziga ozor beradi."},
+    {half:"Suv tomchisi...", full:"Suv tomchisi daryo bo'lar."},
+    {half:"Daraxt ildizi bilan...", full:"Daraxt ildizi bilan mustahkam."},
+    {half:"Toza tabiat —", full:"Toza tabiat — baxtli hayot."},
+  ],
+  20: [
+    {half:"Yerga qaragan el...", full:"Yerga qaragan el kam bo'lmas."},
+    {half:"Tabiatga rahm qilgan,", full:"Tabiatga rahm qilgan, o'ziga rahm qiladi."},
+    {half:"Har ekilgan nihol...", full:"Har ekilgan nihol kelajak mevasi."},
+    {half:"Suvni tejagan —", full:"Suvni tejagan — umrni tejagan."},
+    {half:"Tabiatni sevgan insonni...", full:"Tabiatni sevgan insonni xalq sevadi."},
+  ]
+};
+
+const riddles = {
+  1: [
+    {q:"U issiq nur sochadi, ertalab chiqadi. 🌅", a:"Quyosh"},
+    {q:"Osmonda oq paxta kabi suzadi. ☁️", a:"Bulut"},
+    {q:"Yerdan o'sadi, bargi yashil. 🌱", a:"O't (maysa)"},
+    {q:"Suvda oqadi, ichiladi. 💧", a:"Suv"},
+    {q:"Qishda tushadi, yozda yo'qoladi. ❄️", a:"Qor"},
+    {q:"Osmonda porlaydi, kechasi chiqadi. 🌙", a:"Oy"},
+  ],
+  2: [
+    {q:"Yashil kiyim kiyadi, shamolda tebranadi. 🌳", a:"Daraxt"},
+    {q:"Suvda yashaydi, suzadi. 🐟", a:"Baliq"},
+    {q:"Yomg'ir yog'ganda paydo bo'ladi, rangli. 🌈", a:"Kamalak"},
+    {q:"Yer ostida yashaydi, ko'r emas. 🐜", a:"Chumoli"},
+    {q:"U uchadi, gullardan shira oladi. 🦋", a:"Kapalak"},
+  ],
+  5: [
+    {q:"U shamolda egiladi, lekin sinmaydi. 🌾", a:"O't (maysa)"},
+    {q:"U suvdan paydo bo'ladi, osmonga ko'tariladi. 💨", a:"Bug'"},
+    {q:"U tabiatni tozalaydi, yashil o'pka deyiladi. 🌲", a:"O'rmon"},
+    {q:"Yomg'ir oldidan osmonni to'ldiradi. ⛅", a:"Bulutlar"},
+    {q:"U yerga tushadi, o'simliklarni sug'oradi. 🌧️", a:"Yomg'ir"},
+  ],
+  10: [
+    {q:"U ko'rinmaydi, lekin daraxtlarni silkitadi. 💨", a:"Shamol"},
+    {q:"U yer ostida oqadi, ko'rinmaydi. 🌊", a:"Yer osti suvi"},
+    {q:"U tabiatni yashil qiladi, kislorod beradi. 🌿", a:"O'simliklar"},
+    {q:"U chaqadi, osmondan yorug'lik bilan tushadi. ⚡", a:"Chaqmoq"},
+  ],
+  20: [
+    {q:"U tabiatning hayoti, hamma narsaga kerak, lekin ushlab bo'lmaydi. 🌬️", a:"Havo"},
+    {q:"U yer yuzini isitadi, hayot manbai, lekin unga qarash qiyin. ☀️", a:"Quyosh nuri / Quyosh"},
+  ]
+};
+
+const lessonSteps = [
+  {teacher:1, text:"Assalomu alaykum, aziz o'quvchilar! Men Omontoshev Ozodbek — ekologiya o'qituvchisiman. Bugun biz tabiat haqida qiziqarli dars o'tamiz. Tabiat — bu bizni o'rab turgan barcha go'zalliklar: tog'lar, daryolar, o'rmonlar, hayvonlar va o'simliklar. Tabiat bizga havo, suv, oziq-ovqat va ko'p narsalar beradi."},
+  {teacher:2, text:"Tabiat uch katta qismdan iborat: tirik tabiat (o'simliklar, hayvonlar, odamlar), jonsiz tabiat (havo, suv, tuproq, toshlar) va sun'iy muhit (odamlar yaratgan narsalar). Ekologiya — bu tabiat bilan inson o'rtasidagi munosabatlarni o'rganuvchi fan."},
+  {teacher:1, text:"Havo — bizning hayotimiz uchun eng muhim narsa. Biz kuniga 20,000 marta nafas olamiz! Daraxtlar va o'simliklar CO2 ni yutib, bizga kislorod beradi. Shuning uchun o'rmonlar 'Yerning o'pkasi' deb ataladi. O'rmonlarni yo'q qilish — bizning o'pkamizni o'ldirishga tengdir."},
+  {video:true},
+  {teacher:2, text:"Salom, bolalar! Men Botirov Feruzbek — biologiya o'qituvchisiman. Ozodbek akadan keyin men sizlarga suv va tuproq haqida gapirib beraman. Suv — hayot manbai! Yer yuzidagi suvning atigi 3% chuchuk suv, qolgan 97% sho'r dengiz suvi. Chuchuk suvni tejash bizning burchimiz!"},
+  {teacher:1, text:"Tuproq — bu tirik mavjudot! 1 sm3 tuproqda millionlab mikroblar, zamburug'lar va boshqa jonzotlar yashaydi. Tuproqning 1 sm qalinligidagi qatlam tabiatda 100-1000 yil davomida hosil bo'ladi. Uni ifloslantirish yoki yo'q qilish — ulkan fojia!"},
+  {teacher:2, text:"Plastik muammo — bugungi kunda eng dolzarb ekologik masala. Har yili 8 million tonna plastik okeanlarga tushadi. Bu dengiz hayvonlariga ulkan zarar yetkazadi. Yechim: kam plastik ishlatish, qayta ishlash va alternative materiallardan foydalanish."},
+  {teacher:1, text:"Iqlim o'zgarishi — haqiqiy tahdid. So'nggi 100 yilda Yer harorati 1.1°C ga ko'tarildi. Bu nisbatan kichik ko'rinsa-da, uning oqibatlari ulkan: muzliklar eriydi, dengiz sathi ko'tariladi, tabiiy ofatlar ko'payadi. Biz hozirdan harakat qilishimiz kerak!"},
+  {teacher:2, text:"Tabiatni asrash uchun nimalar qilish mumkin? 1) Chiqindilarni saralang va qayta ishlang 2) Suv va elektr energiyasini tejang 3) Jamoat transportidan foydalaning 4) Daraxt eting 5) Plastik o'rniga mato sumka ishlating. Kichik harakatlar — katta o'zgarishlarga olib keladi!"},
+  {teacher:1, text:"Xulosa: Tabiat — bizning uyimiz, bizning hayotimiz, bizning kelajagimiz. Uni asrash — har birimizning mas'uliyatimiz. 'Biz tabiatni asraymiz' — bu faqat so'z emas, bu hayot tarzi! Kelajak avlodlar uchun yashil, toza va go'zal Yer qoldiraylik. Shu bilan darsimiz tugadi. Tabiatni asrang! 🌿"},
+];
+
+let currentLesson = 0;
+let typingTimer = null;
+let currentTeam = 0;
+let currentWheelValue = 0;
+let spinning = false;
+let currentQuestionData = null;
+let sjSelectedTeam = 0;
+let maqolSelectedTeam = 0;
+let riddleSelectedTeam = 0;
+let maqolUsed = {1:[],2:[],5:[],10:[],20:[]};
+let riddleUsed = {1:[],2:[],5:[],10:[],20:[]};
+let sjUsed = {1:[],2:[],5:[],10:[],20:[],50:[]};
+
+function initParticles() {
+  const container = document.getElementById('particles');
+  const emojis = ['🌿','🍃','🌱','🍀','🌺','🌻','🦋','⭐','✨','🌸'];
+  for(let i=0;i<20;i++){
+    const el = document.createElement('div');
+    el.className='leaf';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random()*100+'%';
+    el.style.animationDuration = (8+Math.random()*15)+'s';
+    el.style.animationDelay = (-Math.random()*25)+'s';
+    el.style.fontSize = (1+Math.random()*1.8)+'rem';
+    container.appendChild(el);
+  }
+}
+
+function buildStepDots() {
+  const container = document.getElementById('step-dots');
+  container.innerHTML = '';
+  lessonSteps.forEach((step, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot' + (step.video ? ' video-dot' : '') + (i < currentLesson ? ' done' : '') + (i === currentLesson ? ' active' : '');
+    dot.title = step.video ? 'Video' : `Qadam ${i+1}`;
+    dot.onclick = () => { currentLesson = i; showLesson(i); };
+    container.appendChild(dot);
+  });
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const screen = document.getElementById(id+'-screen');
+  if(screen) { screen.classList.add('active'); }
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(b.textContent.includes(getNavLabel(id))) b.classList.add('active');
+  });
+  if(id==='baraban') drawWheel();
+  if(id==='dars') showLesson(currentLesson);
+}
+function getNavLabel(id){
+  const m={home:'Bosh',dars:'Dars',baraban:'Baraban','savol-javob':'Savol',maqollar:'Maqol',topishmoq:'Topishmoq'};
+  return m[id]||'';
+}
+
+function showLesson(idx) {
+  const step = lessonSteps[idx];
+  document.getElementById('lesson-progress').style.width = ((idx+1)/lessonSteps.length*100)+'%';
+  document.getElementById('lesson-label').textContent = `${idx+1} / ${lessonSteps.length}`;
+  buildStepDots();
+  
+  document.getElementById('teacher1-stage').style.display = 'none';
+  document.getElementById('teacher2-stage').style.display = 'none';
+  document.getElementById('lesson-video').style.display = 'none';
+
+  if(typingTimer) clearInterval(typingTimer);
+
+  if(step.video){
+    document.getElementById('lesson-video').style.display='block';
+  } else {
+    const stage = document.getElementById(`teacher${step.teacher}-stage`);
+    stage.style.display='block';
+    const contentEl = document.getElementById(`t${step.teacher}-content`);
+    contentEl.textContent='';
+    let i=0;
+    typingTimer = setInterval(()=>{
+      contentEl.textContent += step.text[i];
+      i++;
+      if(i>=step.text.length) clearInterval(typingTimer);
+    },25);
+  }
+  document.getElementById('prev-lesson').style.opacity = idx===0?'0.3':'1';
+  document.getElementById('next-lesson').textContent = idx===lessonSteps.length-1?'🏁 Tugadi':'Keyingi ➡';
+}
+function nextLesson(){
+  if(currentLesson<lessonSteps.length-1){ currentLesson++; showLesson(currentLesson); }
+}
+function prevLesson(){
+  if(currentLesson>0){ currentLesson--; showLesson(currentLesson); }
+}
+
+const wheelColors = ['#00c851','#2979ff','#ffea00','#ff1744','#d500f9','#ff6d00'];
+const wheelValues = [1,2,5,10,20,50];
+let wheelAngle = 0;
+
+function drawWheel(highlightIdx=-1) {
+  const canvas = document.getElementById('wheel');
+  const ctx = canvas.getContext('2d');
+  const cx=180,cy=180,r=170;
+  ctx.clearRect(0,0,360,360);
+  const slices = wheelValues.length;
+  const arc = (Math.PI*2)/slices;
+  for(let i=0;i<slices;i++){
+    const start = wheelAngle+i*arc - Math.PI/2;
+    const end = start+arc;
+    const isHL = i===highlightIdx;
+    const grd = ctx.createRadialGradient(cx,cy,20,cx,cy,r);
+    grd.addColorStop(0, isHL?'#fff':lightenColor(wheelColors[i]));
+    grd.addColorStop(1, isHL?'#eee':wheelColors[i]);
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,end);
+    ctx.closePath();
+    ctx.fillStyle = grd;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(start+arc/2);
+    ctx.textAlign='right';
+    ctx.fillStyle = isHL?'#333':'#fff';
+    ctx.font='bold 30px Fredoka One,cursive';
+    ctx.shadowColor='rgba(0,0,0,0.6)';
+    ctx.shadowBlur=8;
+    ctx.fillText('$'+wheelValues[i], r-18, 10);
+    ctx.restore();
+  }
+  ctx.beginPath();
+  ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.strokeStyle='rgba(255,255,255,0.4)';
+  ctx.lineWidth=6;
+  ctx.stroke();
+  const cGrd = ctx.createRadialGradient(cx,cy,0,cx,cy,35);
+  cGrd.addColorStop(0,'#1a3a5c');
+  cGrd.addColorStop(1,'#0a1628');
+  ctx.beginPath();
+  ctx.arc(cx,cy,35,0,Math.PI*2);
+  ctx.fillStyle=cGrd;
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,200,81,0.7)';
+  ctx.lineWidth=4;
+  ctx.stroke();
+  ctx.fillStyle='#fff';
+  ctx.font='22px serif';
+  ctx.textAlign='center';
+  ctx.shadowBlur=0;
+  ctx.fillText('🌿',cx,cy+8);
+}
+
+function lightenColor(hex){
+  const n = parseInt(hex.slice(1),16);
+  const r=Math.min(255,(n>>16)+50), g=Math.min(255,((n>>8)&0xff)+50), b=Math.min(255,(n&0xff)+50);
+  return `rgb(${r},${g},${b})`;
+}
+
+function spinWheel() {
+  if(spinning) return;
+  spinning=true;
+  document.getElementById('spin-btn').disabled=true;
+  const totalRotation = (5+Math.random()*6)*Math.PI*2 + Math.random()*Math.PI*2;
+  const duration = 3500+Math.random()*1000;
+  let start=null;
+  function animate(ts){
+    if(!start) start=ts;
+    const elapsed = ts-start;
+    const progress = Math.min(elapsed/duration,1);
+    const ease = 1-Math.pow(1-progress,4);
+    wheelAngle = ease*totalRotation;
+    drawWheel();
+    if(progress<1){ requestAnimationFrame(animate); }
+    else {
+      const slices=wheelValues.length;
+      const arc=(Math.PI*2)/slices;
+      const norm = ((wheelAngle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+      const idx = Math.floor(((Math.PI*2-norm)%(Math.PI*2))/arc)%slices;
+      const value = wheelValues[idx];
+      currentWheelValue = value;
+      drawWheel(idx);
+      spinning=false;
+      setTimeout(()=>openBarabanQuestion(value),600);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function openBarabanQuestion(value) {
+  const available = (allQuestions[value]||allQuestions[10]);
+  const q = available[Math.floor(Math.random()*available.length)];
+  currentQuestionData={q, value, team:currentTeam};
+  document.getElementById('modal-dollar-badge').textContent='$'+value;
+  document.getElementById('modal-question-text').textContent=q.q;
+  document.getElementById('modal-answer-reveal').textContent='';
+  document.getElementById('modal-answer-reveal').classList.remove('show');
+  document.getElementById('question-modal').classList.add('show');
+}
+
+function showModalAnswer(){
+  const rev=document.getElementById('modal-answer-reveal');
+  rev.textContent='✅ '+currentQuestionData.q.a;
+  rev.classList.add('show');
+}
+
+function markAnswer(correct){
+  document.getElementById('question-modal').classList.remove('show');
+  document.getElementById('spin-btn').disabled=false;
+  if(correct){
+    teams[currentQuestionData.team].score += currentQuestionData.value;
+    showToast(`✅ +$${currentQuestionData.value} — To'g'ri!`, 'correct');
+    fireConfetti();
+  } else {
+    showToast(`❌ Noto'g'ri javob!`, 'wrong');
+  }
+  updateScores();
+  currentTeam=(currentTeam+1)%3;
+  document.querySelectorAll('.team-card').forEach((c,i)=>c.classList.toggle('active-team',i===currentTeam));
+  document.getElementById('current-team-name').textContent=teams[currentTeam].name;
+}
+
+function updateScores(){
+  for(let i=0;i<3;i++){
+    document.getElementById('bscore'+(i+1)).textContent='$'+teams[i].score;
+    document.getElementById('bdollars'+(i+1)).textContent=teams[i].score+' dollar to\'plandi';
+    document.getElementById('sp'+(i+1)+'-score').textContent='$'+teams[i].score;
+    document.getElementById('sp'+(i+1)+'-name').textContent=teams[i].name.replace(/🌱|🌊|☀️/g,'').trim();
+  }
+}
+
+function resetBaraban(){
+  teams.forEach(t=>t.score=0);
+  currentTeam=0;
+  wheelAngle=0;
+  updateScores();
+  drawWheel();
+  document.querySelectorAll('.team-card').forEach((c,i)=>c.classList.toggle('active-team',i===0));
+  document.getElementById('current-team-name').textContent=teams[0].name;
+  document.getElementById('spin-btn').disabled=false;
+}
+
+function selectSJTeam(idx){
+  sjSelectedTeam=idx;
+  document.querySelectorAll('.sj-team-btn').forEach((b,i)=>b.classList.toggle('selected',i===idx));
+}
+
+function openSJQuestion(value){
+  const pool = allQuestions[value]||[];
+  const unused = pool.filter((_,i)=>!sjUsed[value]||!sjUsed[value].includes(i));
+  if(!unused.length){ showToast('Bu darajadagi savollar tugadi!','wrong'); return; }
+  const poolIdx = pool.indexOf(unused[Math.floor(Math.random()*unused.length)]);
+  if(!sjUsed[value]) sjUsed[value]=[];
+  sjUsed[value].push(poolIdx);
+  const q=pool[poolIdx];
+  currentQuestionData={q,value,team:sjSelectedTeam};
+  document.getElementById('modal-dollar-badge').textContent='$'+value;
+  document.getElementById('modal-question-text').textContent=q.q;
+  document.getElementById('modal-answer-reveal').textContent='';
+  document.getElementById('modal-answer-reveal').classList.remove('show');
+  document.getElementById('question-modal').classList.add('show');
+}
+
+function resetSJQuestions(){
+  sjUsed={1:[],2:[],5:[],10:[],20:[],50:[]};
+  showToast('Savollar yangilandi!','correct');
+}
+
+function selectMaqolTeam(idx){
+  maqolSelectedTeam=idx;
+  document.querySelectorAll('.maqol-team-btn').forEach((b,i)=>b.classList.toggle('selected',i===idx));
+}
+
+let currentMaqol=null;
+function openMaqol(value){
+  const pool=maqollar[value]||[];
+  const unused=pool.filter((_,i)=>!maqolUsed[value]||!maqolUsed[value].includes(i));
+  if(!unused.length){ showToast('Bu darajadagi maqollar tugadi!','wrong'); return; }
+  const idx=pool.indexOf(unused[Math.floor(Math.random()*unused.length)]);
+  if(!maqolUsed[value]) maqolUsed[value]=[];
+  maqolUsed[value].push(idx);
+  currentMaqol={m:pool[idx],value};
+  document.getElementById('maqol-dollar-show').textContent='$'+value;
+  document.getElementById('maqol-half-text').textContent=pool[idx].half;
+  document.getElementById('maqol-input').value='';
+  document.getElementById('maqol-full-text').classList.remove('show');
+  document.getElementById('maqol-card').classList.add('show');
+}
+
+function checkMaqol(){
+  if(!currentMaqol) return;
+  const inp=document.getElementById('maqol-input').value.trim();
+  const full=currentMaqol.m.full;
+  const half=currentMaqol.m.half;
+  const rest=full.replace(half,'').trim();
+  if(inp.length<2){ showToast('Javob kiriting!','wrong'); return; }
+  const similarity = inp.toLowerCase().split('').filter(c=>rest.toLowerCase().includes(c)).length/rest.length;
+  if(similarity>0.6){
+    teams[maqolSelectedTeam].score+=currentMaqol.value;
+    updateScores();
+    showToast(`✅ To'g'ri! +$${currentMaqol.value}`,'correct');
+    fireConfetti();
+  } else {
+    showToast(`❌ Noto'g'ri. To'liq ko'ring!`,'wrong');
+  }
+}
+
+function showFullMaqol(){
+  if(!currentMaqol) return;
+  const el=document.getElementById('maqol-full-text');
+  el.textContent=currentMaqol.m.full;
+  el.classList.add('show');
+}
+
+function selectRiddleTeam(idx){
+  riddleSelectedTeam=idx;
+  document.querySelectorAll('.riddle-team-btn').forEach((b,i)=>b.classList.toggle('selected',i===idx));
+}
+
+let currentRiddle=null;
+function openRiddle(value){
+  const pool=riddles[value]||[];
+  const unused=pool.filter((_,i)=>!riddleUsed[value]||!riddleUsed[value].includes(i));
+  if(!unused.length){ showToast('Bu darajadagi topishmoqlar tugadi!','wrong'); return; }
+  const idx=pool.indexOf(unused[Math.floor(Math.random()*unused.length)]);
+  if(!riddleUsed[value]) riddleUsed[value]=[];
+  riddleUsed[value].push(idx);
+  currentRiddle={r:pool[idx],value};
+  document.getElementById('riddle-ball-show').textContent=value+' ⭐';
+  document.getElementById('riddle-text').textContent=pool[idx].q;
+  document.getElementById('riddle-answer').textContent='';
+  document.getElementById('riddle-answer').classList.remove('show');
+  document.getElementById('riddle-card').classList.add('show');
+}
+
+function showRiddleAnswer(){
+  if(!currentRiddle) return;
+  const el=document.getElementById('riddle-answer');
+  el.textContent='🌟 Javob: '+currentRiddle.r.a;
+  el.classList.add('show');
+}
+
+function riddleMark(correct){
+  if(!currentRiddle) return;
+  if(correct){
+    teams[riddleSelectedTeam].score+=currentRiddle.value;
+    updateScores();
+    showToast(`✅ +$${currentRiddle.value} — Bravo!`,'correct');
+    fireConfetti();
+  } else {
+    showToast('❌ Noto\'g\'ri javob!','wrong');
+  }
+  document.getElementById('riddle-card').classList.remove('show');
+}
+
+function resetRiddles(){
+  riddleUsed={1:[],2:[],5:[],10:[],20:[]};
+  document.getElementById('riddle-card').classList.remove('show');
+  showToast('Topishmoqlar yangilandi!','correct');
+}
+
+function showToast(msg, type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast '+type+' show';
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function fireConfetti(){
+  const emojis=['🌟','⭐','✨','💫','🎉','🌿','💚','🍀','🦋','🌺','🏆'];
+  for(let i=0;i<28;i++){
+    const el=document.createElement('div');
+    el.className='firework';
+    el.style.cssText=`left:${10+Math.random()*80}%;top:${5+Math.random()*60}%;font-size:${1.2+Math.random()*2}rem;animation:confettiFall ${1.2+Math.random()*0.8}s forwards;animation-delay:${Math.random()*0.6}s;z-index:9999;`;
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2200);
+  }
+}
+
+const confStyle=document.createElement('style');
+confStyle.textContent=`@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1);}100%{opacity:0;transform:translateY(250px) rotate(900deg) scale(0.2);}}`;
+document.head.appendChild(confStyle);
+
+initParticles();
+drawWheel();
+updateScores();
+buildStepDots();
+document.getElementById('bteam1').classList.add('active-team');
+showLesson(0);
+</script>
+</body>
+</html>
